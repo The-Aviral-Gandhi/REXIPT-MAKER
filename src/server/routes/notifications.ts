@@ -20,8 +20,9 @@ notificationsRouter.get("/", async (c) => {
 
   const result = (notifications.results as any[]).map((n) => ({
     ...n,
+    isRead: Boolean(n.is_read),
     read: Boolean(n.is_read),
-    time: new Date(n.created_at).toRelativeString?.() || n.created_at,
+    time: n.created_at,
   }));
 
   return c.json({ success: true, data: result });

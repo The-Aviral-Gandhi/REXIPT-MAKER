@@ -49,11 +49,10 @@ app.route("/api/notifications", notificationsRouter);
 app.route("/api/activity", activityRouter);
 app.route("/api/ai", aiRouter);
 
-// Serve static client assets
+// Serve static client assets (CSS, JS, images from dist/static/)
 app.use("/static/*", serveStatic({ root: "./" }));
 
-// SPA fallback - serve index.html for all non-API routes
-app.get("*", serveStatic({ root: "./" }));
+// SPA fallback - serve React app shell for all non-API routes
 app.get("*", (c) => {
   return c.html(`<!DOCTYPE html>
 <html lang="en">
