@@ -1,14 +1,30 @@
-import build from '@hono/vite-build/cloudflare-pages'
-import devServer from '@hono/vite-dev-server'
-import adapter from '@hono/vite-dev-server/cloudflare'
-import { defineConfig } from 'vite'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import pages from "@hono/vite-cloudflare-pages";
 
-export default defineConfig({
-  plugins: [
-    build(),
-    devServer({
-      adapter,
-      entry: 'src/index.tsx'
-    })
-  ]
-})
+export default defineConfig(({ mode }) => {
+  if (mode === "client") {
+    return {
+      plugins: [react()],
+      build: {
+        rollupOptions: {
+          input: "./src/client/main.tsx",
+          output: {
+            entryFileNames: "static/client.js",
+            chunkFileNames: "static/[name]-[hash].js",
+            assetFileNames: "static/[name]-[hash][extname]",
+          },
+        },
+        outDir: "dist",
+        emptyOutDir: false,
+      },
+    };
+  }
+
+  return {
+    plugins: [pages()],
+    build: {
+      outDir: "dist",
+    },
+  };
+});
